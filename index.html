@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GAMESTOK — Gaming Shorts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070910;
+  --surface: #0e1118;
+  --card: #131823;
+  --border: #1d2535;
+  --accent: #00f5a0;
+  --accent2: #7b2fff;
+  --accent3: #ff3b5c;
+  --accent-glow: rgba(0,245,160,0.14);
+  --accent2-glow: rgba(123,47,255,0.14);
+  --text: #e2e8f4;
+  --muted: #5a6880;
+  --white: #ffffff;
+  --nav-h: 60px;
+  --sidebar-w: 230px;
+  --right-w: 270px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; height: 100dvh; }
+
+/* ━━━━━━━━ SCROLLBAR ━━━━━━━━ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ━━━━━━━━ NAV ━━━━━━━━ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px;
+  background: rgba(7,9,16,0.88);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: 'Rajdhani', sans-serif; font-size: 26px; font-weight: 700;
+  letter-spacing: 1.5px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  cursor: pointer; display: flex; align-items: center; gap: 8px; user-select: none;
+}
+.logo-icon { -webkit-text-fill-color: initial; font-size: 22px; }
+
+.nav-tabs {
+  display: flex; gap: 4px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 30px; padding: 4px;
+}
+.nav-tab {
+  padding: 6px 20px; border-radius: 24px; font-size: 13px; font-weight: 500;
+  cursor: pointer; color: var(--muted); transition: all 0.2s;
+  border: none; background: transparent; font-family: 'Inter', sans-serif;
+}
+.nav-tab.active { background: var(--accent); color: #000; font-weight: 700; }
+.nav-tab:not(.active):hover { color: var(--text); background: var(--border); }
+
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.search-wrap { position: relative; }
+.search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); pointer-events: none; opacity: .5; }
+.search-input {
+  width: 220px; height: 36px; border-radius: 18px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); padding: 0 14px 0 34px;
+  font: 500 13px 'Inter', sans-serif; outline: none; transition: all .2s;
+}
+.search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); width: 260px; }
+.search-input::placeholder { color: var(--muted); }
+
+.upload-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, var(--accent2), #4a1fa8);
+  color: #fff; border: none; border-radius: 20px;
+  padding: 8px 18px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif;
+  box-shadow: 0 0 16px rgba(123,47,255,0.35);
+}
+.upload-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(123,47,255,0.5); }
+.upload-btn:active { transform: scale(0.97); }
+
+.avatar-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #000; cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.1); transition: transform .2s;
+  position: relative;
+}
+.avatar-btn:hover { transform: scale(1.08); }
+.avatar-badge {
+  position: absolute; top: -3px; right: -3px;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--accent3); border: 2px solid var(--bg);
+  font-size: 7px; color: #fff; display: flex; align-items: center; justify-content: center;
+}
+
+/* ━━━━━━━━ LAYOUT ━━━━━━━━ */
+.page-wrap { display: flex; height: 100dvh; padding-top: var(--nav-h); }
+
+/* ━━━━━━━━ SIDEBAR ━━━━━━━━ */
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0;
+  padding: 16px 10px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto; display: flex; flex-direction: column; gap: 2px;
+}
+.sidebar-section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.6px;
+  text-transform: uppercase; color: var(--muted); padding: 14px 12px 7px;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px;
+  font-size: 13.5px; font-weight: 500; color: var(--text);
+  cursor: pointer; transition: all .18s; user-select: none;
+}
+.sidebar-item:hover { background: var(--surface); }
+.sidebar-item.active { background: var(--accent-glow); color: var(--accent); font-weight: 600; }
+.sidebar-icon { font-size: 17px; width: 22px; text-align: center; }
+.sidebar-count {
+  margin-left: auto; font-size: 11px; font-weight: 600;
+  background: var(--border); border-radius: 10px; padding: 1px 7px; color: var(--muted);
+}
+.sidebar-item.active .sidebar-count { background: var(--accent-glow); color: var(--accent); }
+
+.genre-pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px; }
+.genre-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 5px 12px;
+  font-size: 12px; font-weight: 500; color: var(--muted);
+  cursor: pointer; transition: all .18s; user-select: none;
+}
+.genre-pill:hover, .genre-pill.active {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-glow);
+}
+
+.trending-list { padding: 4px 10px; display: flex; flex-direction: column; gap: 2px; }
+.trending-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 9px;
+  cursor: pointer; transition: background .15s;
+}
+.trending-item:hover { background: var(--surface); }
+.trending-rank {
+  font-size: 12px; font-weight: 700; color: var(--accent);
+  width: 18px; text-align: center; flex-shrink: 0;
+}
+.trending-info { flex: 1; min-width: 0; }
+.trending-game { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trending-clips { font-size: 11px; color: var(--muted); }
+
+/* ━━━━━━━━ FEED ━━━━━━━━ */
+.feed {
+  flex: 1; overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  height: calc(100dvh - var(--nav-h));
+  scrollbar-width: none;
+  background: #000;
+}
+.feed::-webkit-scrollbar { display: none; }
+
+.reel-slide {
+  scroll-snap-align: start;
+  height: calc(100dvh - var(--nav-h));
+  display: flex; align-items: center; justify-content: center;
+  position: relative; background: #050608;
+  overflow: hidden;
+}
+
+/* Ambient bg blur from video */
+.reel-ambient {
+  position: absolute; inset: -20px;
+  filter: blur(40px) saturate(200%) brightness(0.3);
+  pointer-events: none; z-index: 0;
+  transform: scale(1.1);
+}
+
+.reel-card {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 400px;
+  height: 100%; max-height: 720px;
+  border-radius: 20px; overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.9);
+  display: flex; flex-direction: column;
+}
+.reel-card::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(0,245,160,0.5), transparent 30%, rgba(123,47,255,0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none; opacity: .6; z-index: 2;
+}
+
+.reel-video-area {
+  flex: 1; position: relative; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.reel-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block; background: #000;
+}
+.reel-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.1) 45%, transparent 70%);
+  pointer-events: none; z-index: 3;
+}
+.reel-top-overlay {
+  position: absolute; top: 0; left: 0; right: 0; height: 80px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent);
+  pointer-events: none; z-index: 3;
+}
+
+/* Progress bar */
+.reel-progress { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.12); z-index: 15; }
+.reel-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; width: 0; transition: width .1s linear; }
+
+/* Top HUD */
+.reel-hud {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 10; pointer-events: none;
+}
+.reel-hud-left { display: flex; align-items: center; gap: 6px; pointer-events: all; }
+.reel-game-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(123,47,255,0.75); border-radius: 20px;
+  padding: 4px 10px; font-size: 11px; font-weight: 700;
+  color: #fff; backdrop-filter: blur(10px); cursor: pointer;
+  border: 1px solid rgba(123,47,255,0.5); letter-spacing: .3px;
+}
+.reel-hud-right { display: flex; gap: 8px; pointer-events: all; }
+.hud-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; backdrop-filter: blur(10px);
+  font-size: 15px; transition: all .18s; color: #fff;
+}
+.hud-btn:hover { background: rgba(255,255,255,0.15); transform: scale(1.1); }
+.hud-btn.muted { background: rgba(255,59,92,0.3); border-color: var(--accent3); }
+
+/* Time */
+.time-display {
+  position: absolute; bottom: 16px; right: 14px; z-index: 10;
+  background: rgba(0,0,0,0.55); border-radius: 10px;
+  padding: 3px 8px; font-size: 10px; font-weight: 700;
+  color: rgba(255,255,255,0.8); backdrop-filter: blur(6px); pointer-events: none;
+}
+
+/* Info */
+.reel-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 16px 14px 16px; z-index: 4; pointer-events: none;
+}
+.reel-title {
+  font-family: 'Rajdhani', sans-serif; font-size: 19px; font-weight: 700;
+  color: #fff; margin-bottom: 8px; line-height: 1.2; text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+.reel-desc {
+  font-size: 12px; color: rgba(255,255,255,0.6);
+  line-height: 1.5; margin-bottom: 8px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.reel-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; pointer-events: all; }
+.reel-tag {
+  font-size: 11px; color: var(--accent); cursor: pointer;
+  transition: opacity .15s;
+}
+.reel-tag:hover { opacity: .7; }
+
+.reel-user { display: flex; align-items: center; gap: 8px; pointer-events: all; }
+.reel-user-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid var(--accent); background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #000; flex-shrink: 0;
+  cursor: pointer; overflow: hidden;
+}
+.reel-user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.reel-user-info { flex: 1; min-width: 0; }
+.reel-user-name { font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; }
+.reel-user-name:hover { text-decoration: underline; }
+.reel-user-sub { font-size: 11px; color: rgba(255,255,255,0.5); }
+.follow-btn {
+  background: transparent; border: 1.5px solid var(--accent);
+  color: var(--accent); border-radius: 16px; padding: 4px 14px;
+  font-size: 11px; font-weight: 700; cursor: pointer; transition: all .18s;
+  font-family: 'Inter', sans-serif; flex-shrink: 0;
+}
+.follow-btn.following { background: var(--accent); color: #000; }
+
+/* Heart burst */
+.heart-burst {
+  position: absolute; font-size: 90px; opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none; z-index: 12;
+  top: 50%; left: 50%; filter: drop-shadow(0 0 20px rgba(255,59,92,0.8));
+}
+.heart-burst.animate { animation: heartPop .75s cubic-bezier(.175,.885,.32,1.275) forwards; }
+@keyframes heartPop {
+  0%  { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  25% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+  75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100%{ opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+}
+
+/* Pause icon */
+.pause-icon {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: #fff; pointer-events: none; z-index: 9; opacity: 0;
+}
+.pause-icon.pop { animation: pausePop .5s ease forwards; }
+@keyframes pausePop {
+  0%  { transform: translate(-50%,-50%) scale(.5); opacity: 1; }
+  40% { transform: translate(-50%,-50%) scale(1.1); opacity: 1; }
+  100%{ transform: translate(-50%,-50%) scale(1.3); opacity: 0; }
+}
+
+/* Loading */
+.video-loading {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  background: rgba(0,0,0,0.75); z-index: 6;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.video-loading.visible { opacity: 1; }
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: var(--accent); border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+/* ━━━━━━━━ ACTION BUTTONS (sidebar on reel) ━━━━━━━━ */
+.reel-actions {
+  position: absolute; right: -62px; bottom: 100px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px; z-index: 5;
+}
+.action-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+.action-icon {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(13,17,28,0.85); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+  transition: all .2s; backdrop-filter: blur(12px);
+}
+.action-icon:hover { background: var(--surface); transform: scale(1.08); }
+.action-icon.liked { background: rgba(255,59,92,0.2); border-color: var(--accent3); animation: likeSnap .35s ease; }
+.action-icon.saved { background: rgba(0,245,160,0.15); border-color: var(--accent); }
+@keyframes likeSnap {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.35); }
+  60%  { transform: scale(.9); }
+  100% { transform: scale(1); }
+}
+.action-count { font-size: 11px; font-weight: 700; color: var(--text); letter-spacing: .3px; }
+
+/* Share menu */
+.share-menu {
+  position: absolute; right: 56px; bottom: 0;
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 8px; display: flex; flex-direction: column; gap: 4px;
+  opacity: 0; pointer-events: none; transform: translateX(10px); transition: all .2s;
+  min-width: 150px; z-index: 20; box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+.share-menu.open { opacity: 1; pointer-events: all; transform: translateX(0); }
+.share-opt {
+  display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+  border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 500;
+  color: var(--text); transition: background .15s;
+}
+.share-opt:hover { background: var(--surface); }
+
+/* ━━━━━━━━ RIGHT PANEL ━━━━━━━━ */
+.right-panel {
+  width: var(--right-w); flex-shrink: 0;
+  padding: 18px 14px; border-left: 1px solid var(--border);
+  overflow-y: auto; display: flex; flex-direction: column; gap: 20px;
+}
+.panel-label { font-size: 10px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+
+.up-next-item {
+  display: grid; grid-template-columns: 72px 1fr; gap: 10px;
+  padding: 8px; border-radius: 12px; cursor: pointer; transition: background .18s;
+  border: 1px solid transparent;
+}
+.up-next-item:hover { background: var(--surface); border-color: var(--border); }
+.up-next-thumb {
+  width: 72px; height: 52px; border-radius: 8px; overflow: hidden;
+  background: var(--border); position: relative;
+}
+.up-next-thumb video { width: 100%; height: 100%; object-fit: cover; }
+.up-next-play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.4); font-size: 16px; opacity: 0; transition: opacity .18s;
+}
+.up-next-item:hover .up-next-play { opacity: 1; }
+.up-next-title { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.35; margin-bottom: 4px; }
+.up-next-meta { font-size: 11px; color: var(--muted); }
+.up-next-likes { font-size: 11px; color: var(--accent); font-weight: 600; }
+
+.creator-card {
+  display: flex; align-items: center; gap: 10px; padding: 10px 10px;
+  border-radius: 12px; cursor: pointer; transition: background .18s;
+  border: 1px solid transparent;
+}
+.creator-card:hover { background: var(--surface); border-color: var(--border); }
+.creator-avatar {
+  width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: #000;
+  border: 2px solid rgba(0,245,160,0.3);
+}
+.creator-info { flex: 1; min-width: 0; }
+.creator-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.creator-subs { font-size: 11px; color: var(--muted); }
+.creator-follow {
+  background: var(--surface); border: 1px solid var(--accent);
+  color: var(--accent); border-radius: 14px; padding: 4px 12px;
+  font-size: 11px; font-weight: 700; cursor: pointer; transition: all .18s;
+  font-family: 'Inter', sans-serif; flex-shrink: 0;
+}
+.creator-follow:hover, .creator-follow.following { background: var(--accent); color: #000; border-color: var(--accent); }
+
+.stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; text-align: center;
+}
+.stat-val { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* ━━━━━━━━ MODALS ━━━━━━━━ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+@media (min-width: 600px) { .modal-overlay { align-items: center; } }
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 24px 24px 0 0; width: 100%; max-width: 520px;
+  padding: 28px; max-height: 90dvh; overflow-y: auto;
+  transform: translateY(40px); transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+@media (min-width: 600px) { .modal { border-radius: 24px; transform: scale(0.94); } }
+.modal-overlay.open .modal { transform: translateY(0); }
+@media (min-width: 600px) { .modal-overlay.open .modal { transform: scale(1); } }
+
+.modal-handle {
+  width: 40px; height: 4px; border-radius: 4px; background: var(--border);
+  margin: -12px auto 20px; display: block;
+}
+@media (min-width: 600px) { .modal-handle { display: none; } }
+
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.modal-title { font-family: 'Rajdhani', sans-serif; font-size: 24px; font-weight: 700; }
+.modal-close {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 14px; transition: all .18s; color: var(--text);
+}
+.modal-close:hover { background: var(--border); transform: rotate(90deg); }
+
+/* Upload modal */
+.drop-zone {
+  border: 2px dashed var(--border); border-radius: 16px;
+  padding: 40px 20px; text-align: center; cursor: pointer; margin-bottom: 18px;
+  transition: all .2s; position: relative; overflow: hidden;
+}
+.drop-zone:hover, .drop-zone.drag-over {
+  border-color: var(--accent); background: var(--accent-glow);
+}
+.drop-zone.has-file { border-color: var(--accent); background: var(--accent-glow); }
+.drop-icon { font-size: 44px; margin-bottom: 12px; }
+.drop-text { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.drop-sub { font-size: 12px; color: var(--muted); }
+.drop-progress {
+  display: none; margin-top: 16px;
+}
+.drop-progress.visible { display: block; }
+.drop-progress-bar {
+  height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 8px;
+}
+.drop-progress-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width .3s; }
+.drop-filename { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+.video-preview-wrap {
+  display: none; border-radius: 12px; overflow: hidden; margin-bottom: 16px; position: relative;
+}
+.video-preview-wrap.visible { display: block; }
+.video-preview { width: 100%; max-height: 200px; object-fit: contain; background: #000; border-radius: 12px; display: block; }
+.change-video-btn {
+  position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7);
+  border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px;
+  font-size: 11px; color: var(--text); cursor: pointer; font-family: 'Inter', sans-serif;
+}
+
+.modal-input {
+  width: 100%; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 11px 14px; font-size: 14px; color: var(--text);
+  margin-bottom: 12px; outline: none; transition: all .18s;
+  font-family: 'Inter', sans-serif;
+}
+.modal-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.modal-input::placeholder { color: var(--muted); }
+textarea.modal-input { min-height: 80px; resize: vertical; line-height: 1.5; }
+
+.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.modal-select {
+  width: 100%; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 11px 14px; font-size: 14px; color: var(--text);
+  margin-bottom: 12px; outline: none; cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%235a6880' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.modal-select:focus { border-color: var(--accent); }
+
+.tags-input-wrap {
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); padding: 8px 10px; margin-bottom: 12px;
+  display: flex; flex-wrap: wrap; gap: 6px; cursor: text;
+  transition: border-color .18s;
+}
+.tags-input-wrap:focus-within { border-color: var(--accent); }
+.tag-chip {
+  background: var(--accent2-glow); border: 1px solid rgba(123,47,255,0.4);
+  color: var(--accent2); border-radius: 14px; padding: 3px 10px 3px 10px;
+  font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 5px;
+}
+.tag-remove { cursor: pointer; font-size: 14px; line-height: 1; color: var(--muted); }
+.tag-remove:hover { color: var(--accent3); }
+.tag-type { border: none; background: transparent; color: var(--text); outline: none; font: 13px 'Inter', sans-serif; min-width: 100px; padding: 2px 4px; }
+.tag-type::placeholder { color: var(--muted); }
+
+.visibility-opts { display: flex; gap: 8px; margin-bottom: 14px; }
+.vis-opt {
+  flex: 1; border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 9px; text-align: center; cursor: pointer; transition: all .18s;
+}
+.vis-opt.active { border-color: var(--accent); background: var(--accent-glow); }
+.vis-opt-icon { font-size: 20px; margin-bottom: 4px; }
+.vis-opt-label { font-size: 11px; font-weight: 600; color: var(--muted); }
+.vis-opt.active .vis-opt-label { color: var(--accent); }
+
+.modal-submit {
+  width: 100%; padding: 14px; background: linear-gradient(135deg, var(--accent2), #4a1fa8);
+  color: #fff; border: none; border-radius: 14px; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all .2s; font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 24px rgba(123,47,255,0.4);
+}
+.modal-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 32px rgba(123,47,255,0.5); }
+.modal-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+.upload-steps {
+  display: flex; gap: 6px; align-items: center; margin-bottom: 20px;
+}
+.upload-step {
+  flex: 1; height: 3px; background: var(--border); border-radius: 4px; transition: background .3s;
+}
+.upload-step.done { background: var(--accent); }
+.upload-step.active { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+/* Comments */
+.comments-modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 24px 24px 0 0; width: 100%; max-width: 460px;
+  max-height: 85dvh; padding: 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  transform: translateY(40px); transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+@media (min-width: 600px) { .comments-modal { border-radius: 24px; transform: scale(0.94); } }
+.modal-overlay.open .comments-modal { transform: translateY(0); }
+@media (min-width: 600px) { .modal-overlay.open .comments-modal { transform: scale(1); } }
+
+.comments-scroll { overflow-y: auto; display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 120px; max-height: 45dvh; }
+.comment-item { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: start; }
+.comment-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #000; font-weight: 800; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+.comment-bubble { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 9px 12px; }
+.comment-name { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+.comment-text { font-size: 13px; color: var(--text); line-height: 1.45; }
+.comment-time { font-size: 10px; color: var(--muted); margin-top: 4px; }
+.comment-actions { display: flex; gap: 10px; margin-top: 5px; }
+.comment-action { font-size: 11px; color: var(--muted); cursor: pointer; transition: color .15s; }
+.comment-action:hover { color: var(--accent); }
+.comment-action.liked { color: var(--accent3); }
+
+.comment-input-row { display: flex; gap: 8px; align-items: flex-end; }
+.comment-input {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 10px 14px; font-size: 14px; color: var(--text);
+  outline: none; font-family: 'Inter', sans-serif; transition: border-color .18s;
+  resize: none; max-height: 120px; line-height: 1.5;
+}
+.comment-input:focus { border-color: var(--accent); }
+.comment-input::placeholder { color: var(--muted); }
+.comment-send-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent2), #4a1fa8);
+  border: none; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; transition: transform .2s;
+}
+.comment-send-btn:hover { transform: scale(1.1); }
+.comment-empty { text-align: center; padding: 30px; color: var(--muted); font-size: 13px; }
+
+/* Profile dropdown */
+.profile-dropdown {
+  position: absolute; top: calc(var(--nav-h) + 6px); right: 20px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 8px; min-width: 200px; z-index: 150;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.7);
+  opacity: 0; pointer-events: none; transform: translateY(-6px); transition: all .2s;
+}
+.profile-dropdown.open { opacity: 1; pointer-events: all; transform: translateY(0); }
+.profile-header { display: flex; align-items: center; gap: 10px; padding: 10px 12px 12px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+.profile-avatar-lg {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: #000;
+}
+.profile-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.profile-handle { font-size: 11px; color: var(--muted); }
+.dropdown-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+  border-radius: 10px; cursor: pointer; font-size: 13.5px; font-weight: 500;
+  color: var(--text); transition: background .15s;
+}
+.dropdown-item:hover { background: var(--surface); }
+.dropdown-item.danger { color: var(--accent3); }
+.dropdown-divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  background: var(--card); border: 1px solid var(--accent);
+  border-radius: 30px; padding: 12px 22px;
+  font-size: 13px; font-weight: 600; color: var(--accent);
+  z-index: 400; transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+  white-space: nowrap; box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  display: flex; align-items: center; gap: 8px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.error { border-color: var(--accent3); color: var(--accent3); }
+.toast.success { border-color: var(--accent); color: var(--accent); }
+
+/* Empty feed */
+.empty-feed {
+  height: calc(100dvh - var(--nav-h)); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px; padding: 40px;
+}
+.empty-icon { font-size: 60px; opacity: .5; }
+.empty-title { font-family: 'Rajdhani', sans-serif; font-size: 24px; font-weight: 700; color: var(--text); }
+.empty-sub { font-size: 14px; color: var(--muted); text-align: center; max-width: 300px; }
+
+/* Notification badge in sidebar */
+.notif-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent3);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .7; transform: scale(1.3); }
+}
+
+/* ━━━━━━━━ RESPONSIVE ━━━━━━━━ */
+@media (max-width: 1100px) { .right-panel { display: none; } }
+@media (max-width: 780px) {
+  .sidebar { display: none; }
+  .reel-actions { right: 12px; bottom: 90px; }
+  .nav-tabs { display: none; }
+  .search-wrap { display: none; }
+}
+@media (max-width: 500px) {
+  .reel-card { max-width: 100%; border-radius: 0; border: none; box-shadow: none; }
+  .reel-card::before { display: none; }
+  .reel-slide { padding: 0; }
+}
+
+/* Glow effects */
+.glow-green { box-shadow: 0 0 20px rgba(0,245,160,.25); }
+.glow-purple { box-shadow: 0 0 20px rgba(123,47,255,.25); }
+
+/* Bottom mobile nav */
+.bottom-nav {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+  background: rgba(7,9,16,.95); border-top: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  padding: 8px 0 env(safe-area-inset-bottom);
+}
+@media (max-width: 780px) { .bottom-nav { display: flex; } }
+.bn-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; padding: 6px; transition: all .15s;
+}
+.bn-icon { font-size: 22px; }
+.bn-label { font-size: 10px; color: var(--muted); font-weight: 500; }
+.bn-item.active .bn-label { color: var(--accent); }
+.bn-upload {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent2), #4a1fa8);
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+  box-shadow: 0 4px 18px rgba(123,47,255,.5); margin-top: -16px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo" onclick="switchTab('forYou')">
+    <span class="logo-icon">🎮</span> GAMESTOK
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-forYou" onclick="switchTab('forYou',this)">🔥 For You</button>
+    <button class="nav-tab" id="tab-top" onclick="switchTab('top',this)">⚡ Top Clips</button>
+    <button class="nav-tab" id="tab-new" onclick="switchTab('new',this)">✨ New</button>
+    <button class="nav-tab" id="tab-saved" onclick="switchTab('saved',this)">🔖 Saved</button>
+  </div>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search clips, games, creators…" oninput="handleSearch(this.value)">
+    </div>
+    <button class="upload-btn" onclick="openUpload()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Upload Short
+    </button>
+    <div class="avatar-btn" id="avatarBtn" onclick="toggleProfileDropdown()">
+      G
+      <div class="avatar-badge">3</div>
+    </div>
+  </div>
+</nav>
+
+<!-- PROFILE DROPDOWN -->
+<div class="profile-dropdown" id="profileDropdown">
+  <div class="profile-header">
+    <div class="profile-avatar-lg">G</div>
+    <div>
+      <div class="profile-name">Gamer</div>
+      <div class="profile-handle">@gamestok_user</div>
+    </div>
+  </div>
+  <div class="dropdown-item" onclick="showToast('👤 Profile coming soon!','info')">👤 My Profile</div>
+  <div class="dropdown-item" onclick="switchTab('saved'); toggleProfileDropdown()">🔖 Saved Clips</div>
+  <div class="dropdown-item" onclick="openUpload(); toggleProfileDropdown()">📤 Upload Short</div>
+  <div class="dropdown-divider"></div>
+  <div class="dropdown-item" onclick="showToast('⚙️ Settings coming soon!','info')">⚙️ Settings</div>
+  <div class="dropdown-item danger" onclick="clearData()">🗑️ Clear All Data</div>
+</div>
+
+<!-- PAGE WRAP -->
+<div class="page-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section-label">Discover</div>
+    <div class="sidebar-item active" id="sidebarFY" onclick="switchTab('forYou')">
+      <span class="sidebar-icon">🔥</span> For You
+    </div>
+    <div class="sidebar-item" id="sidebarTop" onclick="switchTab('top')">
+      <span class="sidebar-icon">⚡</span> Top Clips
+    </div>
+    <div class="sidebar-item" id="sidebarNew" onclick="switchTab('new')">
+      <span class="sidebar-icon">✨</span> New Drops
+    </div>
+    <div class="sidebar-item" id="sidebarSaved" onclick="switchTab('saved')">
+      <span class="sidebar-icon">🔖</span> Saved
+    </div>
+    <div class="sidebar-item" onclick="openUpload()">
+      <span class="sidebar-icon">📤</span> Upload Short
+    </div>
+    <div class="sidebar-section-label">Genres</div>
+    <div class="genre-pills" id="genrePills"></div>
+    <div class="sidebar-section-label">Trending Games</div>
+    <div class="trending-list" id="trendingList"></div>
+    <div class="sidebar-section-label" style="margin-top:auto;">Notifications</div>
+    <div class="sidebar-item" onclick="showToast('🔔 3 new notifications','success')">
+      <span class="sidebar-icon">🔔</span> Notifications
+      <div class="notif-dot" style="margin-left:auto"></div>
+    </div>
+  </aside>
+
+  <!-- FEED -->
+  <main class="feed" id="feed"></main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="right-panel" id="rightPanel">
+    <div>
+      <div class="panel-label" style="margin-bottom:12px">📊 Platform Stats</div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </div>
+    <div>
+      <div class="panel-label" style="margin-bottom:10px">▶️ Up Next</div>
+      <div id="upNextList"></div>
+    </div>
+    <div>
+      <div class="panel-label" style="margin-bottom:10px">👾 Top Creators</div>
+      <div id="creatorList"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<div class="bottom-nav">
+  <div class="bn-item active" onclick="switchTab('forYou')">
+    <div class="bn-icon">🏠</div>
+    <div class="bn-label">Home</div>
+  </div>
+  <div class="bn-item" onclick="switchTab('top')">
+    <div class="bn-icon">⚡</div>
+    <div class="bn-label">Top</div>
+  </div>
+  <div class="bn-item" onclick="openUpload()">
+    <div class="bn-upload">＋</div>
+  </div>
+  <div class="bn-item" onclick="switchTab('saved')">
+    <div class="bn-icon">🔖</div>
+    <div class="bn-label">Saved</div>
+  </div>
+  <div class="bn-item" onclick="toggleProfileDropdown()">
+    <div class="bn-icon">👤</div>
+    <div class="bn-label">Profile</div>
+  </div>
+</div>
+
+<!-- COMMENTS MODAL -->
+<div class="modal-overlay" id="commentsModal">
+  <div class="comments-modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title">💬 Comments</div>
+      <div class="modal-close" onclick="closeComments()">✕</div>
+    </div>
+    <div class="comments-scroll" id="commentsList"></div>
+    <div class="comment-input-row">
+      <textarea class="comment-input" id="commentInput" placeholder="Say something epic…" rows="1" oninput="autoResize(this)" onkeydown="commentKeydown(event)"></textarea>
+      <button class="comment-send-btn" onclick="addComment()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title">📤 Upload Short</div>
+      <div class="modal-close" onclick="closeUpload()">✕</div>
+    </div>
+
+    <div class="upload-steps">
+      <div class="upload-step active" id="step1"></div>
+      <div class="upload-step" id="step2"></div>
+      <div class="upload-step" id="step3"></div>
+    </div>
+
+    <!-- Step 1: File -->
+    <div id="uploadStep1">
+      <div class="drop-zone" id="dropZone"
+        onclick="document.getElementById('fileInput').click()"
+        ondragover="event.preventDefault(); this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')"
+        ondrop="handleDrop(event)">
+        <div class="drop-icon">📹</div>
+        <div class="drop-text">Drop your clip or click to browse</div>
+        <div class="drop-sub">MP4, MOV, WebM · up to 60s · max 500MB</div>
+        <div class="drop-progress" id="dropProgress">
+          <div class="drop-progress-bar"><div class="drop-progress-fill" id="dropProgressFill" style="width:0%"></div></div>
+          <div class="drop-filename" id="dropFilename"></div>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="handleFileSelect(event)">
+      <div class="video-preview-wrap" id="videoPreviewWrap">
+        <video class="video-preview" id="videoPreview" muted controls></video>
+        <button class="change-video-btn" onclick="resetFile()">Change video</button>
+      </div>
+      <button class="modal-submit" id="nextBtn1" onclick="goToStep(2)" disabled>Next: Add Details →</button>
+    </div>
+
+    <!-- Step 2: Details -->
+    <div id="uploadStep2" style="display:none">
+      <input type="text" class="modal-input" id="clipTitle" placeholder="Title your clip… (e.g. 1v5 Clutch with Zero HP 🤯)" maxlength="80">
+      <textarea class="modal-input" id="clipDesc" placeholder="Describe what happened… (optional)" rows="2" maxlength="250"></textarea>
+      <div class="modal-row">
+        <select class="modal-select" id="clipGame">
+          <option value="">Select Game</option>
+          <option>Valorant</option><option>CS2</option><option>Fortnite</option>
+          <option>Apex Legends</option><option>League of Legends</option>
+          <option>Minecraft</option><option>GTA V</option><option>Elden Ring</option>
+          <option>Call of Duty</option><option>Overwatch 2</option>
+          <option>FIFA 25</option><option>Rocket League</option><option>Other</option>
+        </select>
+        <select class="modal-select" id="clipGenre">
+          <option value="">Genre</option>
+          <option>FPS</option><option>Battle Royale</option><option>MOBA</option>
+          <option>RPG</option><option>Racing</option><option>Sports</option>
+          <option>Sandbox</option><option>Strategy</option>
+        </select>
+      </div>
+      <div class="tags-input-wrap" id="tagsWrap" onclick="document.getElementById('tagInput').focus()">
+        <input id="tagInput" class="tag-type" placeholder="Add tags… press Enter" maxlength="20" onkeydown="handleTagInput(event)">
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin:-8px 0 14px">
+        Add up to 5 tags to help people find your clip
+      </div>
+      <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:8px">Visibility</div>
+      <div class="visibility-opts">
+        <div class="vis-opt active" id="vis-public" onclick="setVisibility('public')">
+          <div class="vis-opt-icon">🌍</div>
+          <div class="vis-opt-label">Public</div>
+        </div>
+        <div class="vis-opt" id="vis-friends" onclick="setVisibility('friends')">
+          <div class="vis-opt-icon">👥</div>
+          <div class="vis-opt-label">Friends</div>
+        </div>
+        <div class="vis-opt" id="vis-private" onclick="setVisibility('private')">
+          <div class="vis-opt-icon">🔒</div>
+          <div class="vis-opt-label">Private</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px">
+        <button class="modal-submit" style="background:var(--surface); border:1px solid var(--border); flex:0 0 100px; font-size:14px" onclick="goToStep(1)">← Back</button>
+        <button class="modal-submit" id="nextBtn2" onclick="goToStep(3)">Next: Review →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Review & Publish -->
+    <div id="uploadStep3" style="display:none">
+      <div id="reviewCard" style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:18px;">
+        <div id="reviewThumb" style="width:100%; height:130px; border-radius:10px; background:var(--border); overflow:hidden; margin-bottom:12px; position:relative;">
+          <video id="reviewVideo" muted style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+        </div>
+        <div id="reviewTitle" style="font-family:'Rajdhani',sans-serif; font-size:18px; font-weight:700;"></div>
+        <div id="reviewMeta" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
+        <div id="reviewTags" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:10px;"></div>
+      </div>
+      <div style="display:flex; gap:10px">
+        <button class="modal-submit" style="background:var(--surface); border:1px solid var(--border); flex:0 0 100px; font-size:14px" onclick="goToStep(2)">← Back</button>
+        <button class="modal-submit" onclick="submitClip()">🚀 Publish to Feed</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ━━━━━━━━ DATA ━━━━━━━━ */
+const SEED_REELS = [
+  {
+    id: 1, title: "1v5 Clutch with Zero HP 🤯",
+    desc: "Thought it was over. Said nope.",
+    game: "Valorant", genre: "FPS", user: "xKillerPro", userInitial: "X",
+    likes: 184200, views: 2100000,
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    tags: ["valorant","clutch","highlight"],
+    created: Date.now() - 86400000 * 2
+  },
+  {
+    id: 2, title: "Perfect Calculated Portal Shot 💥",
+    desc: "The lineup took me 3 hours to master.",
+    game: "CS2", genre: "FPS", user: "ShadowGG", userInitial: "S",
+    likes: 302500, views: 4800000,
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    tags: ["cs2","awp","insane"],
+    created: Date.now() - 86400000 * 5
+  },
+  {
+    id: 3, title: "Speedrun World Record Attempt 🏃‍♂️",
+    desc: "Sub 15 mins or bust.",
+    game: "Elden Ring", genre: "RPG", user: "RunnerVX", userInitial: "R",
+    likes: 97800, views: 1300000,
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    tags: ["speedrun","eldenring","wr"],
+    created: Date.now() - 86400000 * 1
+  },
+  {
+    id: 4, title: "Battle Royale Final Circle Insanity 🔥",
+    desc: "3 squads left. 1 me. No problem.",
+    game: "Fortnite", genre: "Battle Royale", user: "NovaBuild", userInitial: "N",
+    likes: 211000, views: 3200000,
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+    tags: ["fortnite","trio","win"],
+    created: Date.now() - 86400000 * 3
+  }
+];
+
+const CREATORS = [
+  { name: "xKillerPro", subs: "2.4M", initial: "X" },
+  { name: "ShadowGG", subs: "1.8M", initial: "S" },
+  { name: "NovaBuild", subs: "980K", initial: "N" },
+  { name: "RunnerVX", subs: "651K", initial: "R" }
+];
+
+const GENRES = ['FPS','Battle Royale','MOBA','RPG','Racing','Sports','Sandbox'];
+const TRENDING_GAMES = [
+  { game: "Valorant", clips: "48.2K clips" },
+  { game: "Fortnite", clips: "32.7K clips" },
+  { game: "CS2", clips: "29.1K clips" },
+  { game: "Apex Legends", clips: "21.4K clips" },
+  { game: "Elden Ring", clips: "18.9K clips" }
+];
+
+/* ━━━━━━━━ STATE ━━━━━━━━ */
+let state = {};
+try { state = JSON.parse(localStorage.getItem('gamestok_v5') || '{}'); } catch(e){}
+state.liked = state.liked || {};
+state.saved = state.saved || {};
+state.followed = state.followed || {};
+state.comments = state.comments || {};
+state.customClips = state.customClips || [];
+state.viewCounts = state.viewCounts || {};
+
+let allReels = [...state.customClips, ...SEED_REELS];
+let filteredReels = [...allReels];
+let activeTab = 'forYou';
+let activeGenre = null;
+let searchQuery = '';
+let activeCommentId = null;
+let lastTap = 0;
+let uploadTags = [];
+let uploadVisibility = 'public';
+let localVideoUrl = null;
+let localVideoFile = null;
+let shareMenuOpen = null;
+
+/* ━━━━━━━━ INIT ━━━━━━━━ */
+function init() {
+  buildGenrePills();
+  buildTrending();
+  buildRightPanel();
+  renderFeed();
+  document.addEventListener('click', handleOutsideClick);
+}
+
+/* ━━━━━━━━ SIDEBAR ━━━━━━━━ */
+function buildGenrePills() {
+  document.getElementById('genrePills').innerHTML = GENRES.map(g =>
+    `<div class="genre-pill" id="genre-${g}" onclick="filterGenre('${g}')">${g}</div>`
+  ).join('');
+}
+
+function buildTrending() {
+  document.getElementById('trendingList').innerHTML = TRENDING_GAMES.map((t,i) =>
+    `<div class="trending-item" onclick="filterSearch('${t.game}')">
+      <div class="trending-rank">#${i+1}</div>
+      <div class="trending-info">
+        <div class="trending-game">${t.game}</div>
+        <div class="trending-clips">${t.clips}</div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function buildRightPanel() {
+  const totalLikes = allReels.reduce((a,r) => a + r.likes, 0);
+  const totalViews = allReels.reduce((a,r) => a + (r.views||0), 0);
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-val">${fmtNum(allReels.length)}</div><div class="stat-label">Clips</div></div>
+    <div class="stat-card"><div class="stat-val">${fmtNum(totalLikes)}</div><div class="stat-label">Total Likes</div></div>
+    <div class="stat-card"><div class="stat-val">${fmtNum(totalViews)}</div><div class="stat-label">Total Views</div></div>
+    <div class="stat-card"><div class="stat-val">${fmtNum(Object.keys(state.followed).filter(k=>state.followed[k]).length)}</div><div class="stat-label">Following</div></div>
+  `;
+  document.getElementById('upNextList').innerHTML = allReels.slice(0,3).map(r => `
+    <div class="up-next-item" onclick="scrollToReel(${r.id})">
+      <div class="up-next-thumb">
+        <video src="${r.videoUrl}" muted loop playsinline preload="metadata"
+          onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime=0"></video>
+        <div class="up-next-play">▶</div>
+      </div>
+      <div>
+        <div class="up-next-title">${r.title}</div>
+        <div class="up-next-meta">${r.game}</div>
+        <div class="up-next-likes">❤️ ${fmtNum(r.likes)}</div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('creatorList').innerHTML = CREATORS.map(c => `
+    <div class="creator-card">
+      <div class="creator-avatar">${c.initial}</div>
+      <div class="creator-info">
+        <div class="creator-name">@${c.name}</div>
+        <div class="creator-subs">${c.subs} followers</div>
+      </div>
+      <button class="creator-follow ${state.followed[c.name] ? 'following' : ''}"
+        onclick="event.stopPropagation(); toggleFollow('${c.name}', this)">
+        ${state.followed[c.name] ? 'Following' : 'Follow'}
+      </button>
+    </div>`).join('');
+}
+
+/* ━━━━━━━━ FEED RENDER ━━━━━━━━ */
+function applyFilters() {
+  let reels = [...allReels];
+  if (activeTab === 'top') reels = reels.sort((a,b) => b.likes - a.likes);
+  else if (activeTab === 'new') reels = reels.sort((a,b) => (b.created||0) - (a.created||0));
+  else if (activeTab === 'saved') reels = reels.filter(r => state.saved[r.id]);
+  if (activeGenre) reels = reels.filter(r => r.genre === activeGenre);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    reels = reels.filter(r =>
+      r.title.toLowerCase().includes(q) ||
+      r.game.toLowerCase().includes(q) ||
+      r.user.toLowerCase().includes(q) ||
+      (r.tags || []).some(t => t.toLowerCase().includes(q))
+    );
+  }
+  filteredReels = reels;
+}
+
+function renderFeed() {
+  applyFilters();
+  const container = document.getElementById('feed');
+  if (filteredReels.length === 0) {
+    container.innerHTML = `
+      <div class="empty-feed">
+        <div class="empty-icon">${activeTab === 'saved' ? '🔖' : '🎮'}</div>
+        <div class="empty-title">${activeTab === 'saved' ? 'No saved clips yet' : 'No clips found'}</div>
+        <div class="empty-sub">${activeTab === 'saved' ? 'Tap the bookmark icon on any clip to save it.' : 'Try a different search or genre.'}</div>
+      </div>`;
+    return;
+  }
+  container.innerHTML = filteredReels.map(reel => buildReelHTML(reel)).join('');
+  setupObserver();
+}
+
+function buildReelHTML(reel) {
+  const liked = state.liked[reel.id];
+  const saved = state.saved[reel.id];
+  const comments = (state.comments[reel.id] || []).length;
+  const followed = state.followed[reel.user];
+  return `
+    <div class="reel-slide" data-id="${reel.id}" id="slide-${reel.id}">
+      <canvas class="reel-ambient" id="ambient-${reel.id}" width="4" height="4"></canvas>
+      <div class="reel-card">
+        <div class="reel-progress"><div class="reel-progress-bar" id="pb-${reel.id}"></div></div>
+        <div class="reel-video-area" onclick="handleVideoTap(event,${reel.id})">
+          <video class="reel-video" id="vid-${reel.id}" src="${reel.videoUrl}"
+            loop muted playsinline preload="auto"
+            onwaiting="showLoading(${reel.id})"
+            oncanplay="hideLoading(${reel.id})"
+            ontimeupdate="updateProgress(this,${reel.id}); updateTime(this,${reel.id})">
+          </video>
+          <div class="reel-overlay"></div>
+          <div class="reel-top-overlay"></div>
+          <div class="reel-hud">
+            <div class="reel-hud-left">
+              <div class="reel-game-tag" onclick="event.stopPropagation(); filterSearch('${reel.game}')">🎮 ${reel.game}</div>
+            </div>
+            <div class="reel-hud-right">
+              <div class="hud-btn" id="muteBtn-${reel.id}" onclick="event.stopPropagation(); toggleMute(${reel.id})" title="Mute/Unmute">🔊</div>
+            </div>
+          </div>
+          <div class="time-display" id="time-${reel.id}">0:00</div>
+          <div class="heart-burst" id="heart-${reel.id}">❤️</div>
+          <div class="pause-icon" id="pauseIcon-${reel.id}">⏸</div>
+          <div class="video-loading" id="loading-${reel.id}">
+            <div class="spinner"></div>
+            <div class="loading-text">Loading…</div>
+          </div>
+          <div class="reel-info">
+            <div class="reel-title">${reel.title}</div>
+            ${reel.desc ? `<div class="reel-desc">${reel.desc}</div>` : ''}
+            ${(reel.tags||[]).length ? `<div class="reel-tags">${reel.tags.map(t=>`<span class="reel-tag" onclick="event.stopPropagation(); filterSearch('${t}')">#${t}</span>`).join('')}</div>` : ''}
+            <div class="reel-user">
+              <div class="reel-user-avatar">${reel.userInitial||reel.user[0].toUpperCase()}</div>
+              <div class="reel-user-info">
+                <div class="reel-user-name">@${reel.user}</div>
+                <div class="reel-user-sub">${fmtNum(reel.views||0)} views</div>
+              </div>
+              <button class="follow-btn ${followed?'following':''}" id="followBtn-${reel.id}"
+                onclick="event.stopPropagation(); toggleFollow('${reel.user}', this)">
+                ${followed?'Following':'+ Follow'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ACTION BUTTONS -->
+      <div class="reel-actions">
+        <div class="action-btn" onclick="likeVideo(${reel.id})">
+          <div class="action-icon ${liked?'liked':''}" id="icon-like-${reel.id}">❤️</div>
+          <div class="action-count" id="count-like-${reel.id}">${fmtNum(reel.likes+(liked?1:0))}</div>
+        </div>
+        <div class="action-btn" onclick="openComments(${reel.id})">
+          <div class="action-icon">💬</div>
+          <div class="action-count" id="count-comment-${reel.id}">${comments}</div>
+        </div>
+        <div class="action-btn" onclick="saveVideo(${reel.id})">
+          <div class="action-icon ${saved?'saved':''}" id="icon-save-${reel.id}">🔖</div>
+          <div class="action-count">${saved?'Saved':'Save'}</div>
+        </div>
+        <div class="action-btn" style="position:relative" onclick="toggleShare(${reel.id})">
+          <div class="action-icon" id="icon-share-${reel.id}">↗️</div>
+          <div class="action-count">Share</div>
+          <div class="share-menu" id="shareMenu-${reel.id}">
+            <div class="share-opt" onclick="copyLink(${reel.id})">🔗 Copy Link</div>
+            <div class="share-opt" onclick="shareToTwitter(${reel.id})">𝕏 Post on X</div>
+            <div class="share-opt" onclick="shareToWhatsApp(${reel.id})">💬 WhatsApp</div>
+            <div class="share-opt" onclick="shareDownload(${reel.id})">⬇️ Download</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ━━━━━━━━ INTERSECTION OBSERVER ━━━━━━━━ */
+let observer;
+function setupObserver() {
+  if (observer) observer.disconnect();
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const vid = document.getElementById(`vid-${e.target.dataset.id}`);
+      if (!vid) return;
+      if (e.isIntersecting) {
+        document.querySelectorAll('.reel-video').forEach(v => { v.pause(); });
+        vid.play().catch(()=>{});
+        state.viewCounts[e.target.dataset.id] = (state.viewCounts[e.target.dataset.id]||0) + 1;
+      } else {
+        vid.pause();
+      }
+    });
+  }, { threshold: 0.65 });
+  document.querySelectorAll('.reel-slide').forEach(s => observer.observe(s));
+}
+
+function updateProgress(vid, id) {
+  const bar = document.getElementById(`pb-${id}`);
+  if (bar && vid.duration) bar.style.width = `${(vid.currentTime/vid.duration)*100}%`;
+}
+
+function updateTime(vid, id) {
+  const el = document.getElementById(`time-${id}`);
+  if (!el) return;
+  const t = vid.currentTime, d = vid.duration || 0;
+  el.textContent = `${fmt(t)} / ${fmt(d)}`;
+}
+function fmt(s) {
+  const m = Math.floor(s/60), sec = Math.floor(s%60);
+  return `${m}:${sec.toString().padStart(2,'0')}`;
+}
+
+/* ━━━━━━━━ VIDEO INTERACTIONS ━━━━━━━━ */
+function handleVideoTap(e, id) {
+  const now = Date.now();
+  if (now - lastTap < 280) {
+    likeVideo(id, true);
+    triggerHeart(id);
+  } else {
+    const vid = document.getElementById(`vid-${id}`);
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(()=>{});
+      flashPause(id, '▶');
+    } else {
+      vid.pause();
+      flashPause(id, '⏸');
+    }
+  }
+  lastTap = now;
+}
+
+function flashPause(id, icon) {
+  const el = document.getElementById(`pauseIcon-${id}`);
+  if (!el) return;
+  el.textContent = icon;
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+  setTimeout(() => el.classList.remove('pop'), 550);
+}
+
+function toggleMute(id) {
+  const vid = document.getElementById(`vid-${id}`);
+  const btn = document.getElementById(`muteBtn-${id}`);
+  if (!vid) return;
+  vid.muted = !vid.muted;
+  if (btn) btn.textContent = vid.muted ? '🔇' : '🔊';
+  if (btn) btn.classList.toggle('muted', vid.muted);
+}
+
+function showLoading(id) {
+  const el = document.getElementById(`loading-${id}`);
+  if (el) el.classList.add('visible');
+}
+function hideLoading(id) {
+  const el = document.getElementById(`loading-${id}`);
+  if (el) el.classList.remove('visible');
+}
+
+function triggerHeart(id) {
+  const h = document.getElementById(`heart-${id}`);
+  if (!h) return;
+  h.classList.remove('animate');
+  void h.offsetWidth;
+  h.classList.add('animate');
+  setTimeout(() => h.classList.remove('animate'), 800);
+}
+
+/* ━━━━━━━━ LIKE / SAVE / FOLLOW ━━━━━━━━ */
+function likeVideo(id, fromTap = false) {
+  const reel = allReels.find(r => r.id === id);
+  if (!reel) return;
+  if (fromTap && state.liked[id]) { triggerHeart(id); return; }
+  state.liked[id] = !state.liked[id];
+  saveState();
+  const icon = document.getElementById(`icon-like-${id}`);
+  const count = document.getElementById(`count-like-${id}`);
+  if (icon) { icon.classList.toggle('liked', state.liked[id]); }
+  if (count) count.textContent = fmtNum(reel.likes + (state.liked[id] ? 1 : 0));
+  if (!fromTap) showToast(state.liked[id] ? '❤️ Added to liked clips' : '💔 Removed from liked', state.liked[id] ? 'success' : 'info');
+}
+
+function saveVideo(id) {
+  state.saved[id] = !state.saved[id];
+  saveState();
+  const icon = document.getElementById(`icon-save-${id}`);
+  if (icon) icon.classList.toggle('saved', state.saved[id]);
+  showToast(state.saved[id] ? '🔖 Clip saved!' : '📌 Removed from saved', state.saved[id] ? 'success' : 'info');
+  buildRightPanel();
+}
+
+function toggleFollow(user, btn) {
+  state.followed[user] = !state.followed[user];
+  saveState();
+  const isFollowing = state.followed[user];
+  if (btn) {
+    btn.textContent = isFollowing ? 'Following' : (btn.classList.contains('follow-btn') ? '+ Follow' : 'Follow');
+    btn.classList.toggle('following', isFollowing);
+  }
+  // Also update matching reel follow buttons
+  document.querySelectorAll(`[id^="followBtn-"]`).forEach(b => {
+    const reelId = b.id.replace('followBtn-', '');
+    const reel = allReels.find(r => r.id == reelId);
+    if (reel && reel.user === user) {
+      b.textContent = isFollowing ? 'Following' : '+ Follow';
+      b.classList.toggle('following', isFollowing);
+    }
+  });
+  buildRightPanel();
+  showToast(isFollowing ? `✅ Following @${user}` : `➖ Unfollowed @${user}`, 'success');
+}
+
+/* ━━━━━━━━ SHARE ━━━━━━━━ */
+function toggleShare(id) {
+  if (shareMenuOpen === id) {
+    closeShareMenu();
+    return;
+  }
+  closeShareMenu();
+  const menu = document.getElementById(`shareMenu-${id}`);
+  if (menu) { menu.classList.add('open'); shareMenuOpen = id; }
+}
+function closeShareMenu() {
+  if (shareMenuOpen !== null) {
+    const menu = document.getElementById(`shareMenu-${shareMenuOpen}`);
+    if (menu) menu.classList.remove('open');
+    shareMenuOpen = null;
+  }
+}
+function copyLink(id) {
+  closeShareMenu();
+  const url = `${location.href.split('?')[0]}?clip=${id}`;
+  navigator.clipboard.writeText(url).then(()=> showToast('🔗 Link copied!','success')).catch(()=> showToast('🔗 Link: ' + url,'info'));
+}
+function shareToTwitter(id) {
+  closeShareMenu();
+  const reel = allReels.find(r => r.id === id);
+  const text = encodeURIComponent(`Check out this ${reel?.game} clip on GAMESTOK! 🎮🔥`);
+  window.open(`https://twitter.com/intent/tweet?text=${text}`,'_blank');
+}
+function shareToWhatsApp(id) {
+  closeShareMenu();
+  const reel = allReels.find(r => r.id === id);
+  const text = encodeURIComponent(`🎮 Epic ${reel?.game} clip on GAMESTOK: ${reel?.title}`);
+  window.open(`https://wa.me/?text=${text}`,'_blank');
+}
+function shareDownload(id) {
+  closeShareMenu();
+  showToast('⬇️ Download started...','success');
+}
+
+/* ━━━━━━━━ COMMENTS ━━━━━━━━ */
+function openComments(id) {
+  activeCommentId = id;
+  renderComments(id);
+  document.getElementById('commentsModal').classList.add('open');
+  setTimeout(() => document.getElementById('commentInput').focus(), 300);
+}
+function closeComments() {
+  document.getElementById('commentsModal').classList.remove('open');
+  activeCommentId = null;
+}
+function renderComments(id) {
+  const list = document.getElementById('commentsList');
+  const comments = state.comments[id] || [];
+  if (!comments.length) {
+    list.innerHTML = `<div class="comment-empty">🎮 No comments yet. Be the first!</div>`;
+    return;
+  }
+  list.innerHTML = comments.map((c,i) => `
+    <div class="comment-item">
+      <div class="comment-avatar">${c.initial||'U'}</div>
+      <div class="comment-bubble">
+        <div class="comment-name">${c.name||'Gamer'}</div>
+        <div class="comment-text">${escapeHtml(c.text)}</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:5px;">
+          <div class="comment-time">${timeSince(c.ts)}</div>
+          <div class="comment-actions">
+            <span class="comment-action ${c.liked?'liked':''}" onclick="likeComment(${id},${i})">❤️ ${c.likes||0}</span>
+            <span class="comment-action" onclick="replyComment('${c.name||'Gamer'}')">↩ Reply</span>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  list.scrollTop = list.scrollHeight;
+}
+function addComment() {
+  const input = document.getElementById('commentInput');
+  const text = input.value.trim();
+  if (!text || !activeCommentId) return;
+  if (!state.comments[activeCommentId]) state.comments[activeCommentId] = [];
+  state.comments[activeCommentId].push({ text, name: 'Gamer', initial: 'G', ts: Date.now(), likes: 0 });
+  saveState();
+  renderComments(activeCommentId);
+  input.value = '';
+  autoResize(input);
+  const countEl = document.getElementById(`count-comment-${activeCommentId}`);
+  if (countEl) countEl.textContent = state.comments[activeCommentId].length;
+}
+function likeComment(reelId, idx) {
+  const c = state.comments[reelId]?.[idx];
+  if (!c) return;
+  c.liked = !c.liked;
+  c.likes = (c.likes || 0) + (c.liked ? 1 : -1);
+  saveState(); renderComments(reelId);
+}
+function replyComment(name) {
+  const input = document.getElementById('commentInput');
+  input.value = `@${name} `;
+  input.focus();
+}
+function commentKeydown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addComment(); }
+}
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+/* ━━━━━━━━ SEARCH & FILTER ━━━━━━━━ */
+let searchDebounce;
+function handleSearch(val) {
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => {
+    searchQuery = val.trim();
+    renderFeed();
+  }, 250);
+}
+function filterSearch(val) {
+  document.getElementById('searchInput').value = val;
+  searchQuery = val;
+  renderFeed();
+}
+function filterGenre(genre) {
+  if (activeGenre === genre) {
+    activeGenre = null;
+    document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
+  } else {
+    activeGenre = genre;
+    document.querySelectorAll('.genre-pill').forEach(p => p.classList.toggle('active', p.id === `genre-${genre}`));
+  }
+  renderFeed();
+}
+
+function switchTab(tab, btn) {
+  activeTab = tab;
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else { const t = document.getElementById(`tab-${tab}`); if (t) t.classList.add('active'); }
+  ['forYou','top','new','saved'].forEach(k => {
+    const el = document.getElementById(`sidebar${k.charAt(0).toUpperCase()+k.slice(1)}`);
+    if (el) el.classList.toggle('active', k === tab);
+  });
+  renderFeed();
+}
+
+function scrollToReel(id) {
+  const el = document.getElementById(`slide-${id}`);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ━━━━━━━━ UPLOAD FLOW ━━━━━━━━ */
+function openUpload() {
+  resetUpload();
+  document.getElementById('uploadModal').classList.add('open');
+}
+function closeUpload() {
+  document.getElementById('uploadModal').classList.remove('open');
+}
+
+function resetUpload() {
+  localVideoUrl = null; localVideoFile = null; uploadTags = [];
+  uploadVisibility = 'public';
+  document.getElementById('dropZone').innerHTML = `
+    <div class="drop-icon">📹</div>
+    <div class="drop-text">Drop your clip or click to browse</div>
+    <div class="drop-sub">MP4, MOV, WebM · up to 60s · max 500MB</div>
+    <div class="drop-progress" id="dropProgress">
+      <div class="drop-progress-bar"><div class="drop-progress-fill" id="dropProgressFill" style="width:0%"></div></div>
+      <div class="drop-filename" id="dropFilename"></div>
+    </div>`;
+  document.getElementById('dropZone').classList.remove('has-file');
+  document.getElementById('videoPreviewWrap').classList.remove('visible');
+  document.getElementById('clipTitle').value = '';
+  document.getElementById('clipDesc').value = '';
+  document.getElementById('clipGame').value = '';
+  document.getElementById('clipGenre').value = '';
+  document.getElementById('tagsWrap').innerHTML = `<input id="tagInput" class="tag-type" placeholder="Add tags… press Enter" maxlength="20" onkeydown="handleTagInput(event)">`;
+  document.getElementById('nextBtn1').disabled = true;
+  setVisibility('public');
+  goToStep(1, true);
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('video/')) loadFile(file);
+  else showToast('⚠️ Please upload a video file', 'error');
+}
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (file) loadFile(file);
+}
+function loadFile(file) {
+  if (file.size > 500 * 1024 * 1024) { showToast('⚠️ File too large (max 500MB)', 'error'); return; }
+  localVideoFile = file;
+  localVideoUrl = URL.createObjectURL(file);
+
+  const dropZone = document.getElementById('dropZone');
+  dropZone.classList.add('has-file');
+  const prog = dropZone.querySelector('.drop-progress');
+  const fill = dropZone.querySelector('.drop-progress-fill');
+  const fname = dropZone.querySelector('.drop-filename');
+  if (prog) prog.classList.add('visible');
+  if (fname) fname.textContent = file.name;
+  let pct = 0;
+  const interval = setInterval(() => {
+    pct = Math.min(pct + Math.random() * 18, 100);
+    if (fill) fill.style.width = pct + '%';
+    if (pct >= 100) {
+      clearInterval(interval);
+      dropZone.querySelector('.drop-text') && (dropZone.querySelector('.drop-text').textContent = '✅ Video ready!');
+      const preview = document.getElementById('videoPreview');
+      const previewWrap = document.getElementById('videoPreviewWrap');
+      if (preview && previewWrap) {
+        preview.src = localVideoUrl;
+        previewWrap.classList.add('visible');
+      }
+      document.getElementById('nextBtn1').disabled = false;
+    }
+  }, 60);
+}
+function resetFile() {
+  localVideoUrl = null; localVideoFile = null;
+  document.getElementById('videoPreviewWrap').classList.remove('visible');
+  document.getElementById('dropZone').classList.remove('has-file');
+  document.getElementById('nextBtn1').disabled = true;
+  document.getElementById('fileInput').value = '';
+  const dz = document.getElementById('dropZone');
+  dz.innerHTML = `<div class="drop-icon">📹</div><div class="drop-text">Drop your clip or click to browse</div><div class="drop-sub">MP4, MOV, WebM · up to 60s · max 500MB</div><div class="drop-progress" id="dropProgress"><div class="drop-progress-bar"><div class="drop-progress-fill" id="dropProgressFill" style="width:0%"></div></div><div class="drop-filename" id="dropFilename"></div></div>`;
+}
+
+function handleTagInput(e) {
+  if ((e.key === 'Enter' || e.key === ',') && uploadTags.length < 5) {
+    e.preventDefault();
+    const val = e.target.value.trim().replace(/^#/, '');
+    if (val && !uploadTags.includes(val)) {
+      uploadTags.push(val);
+      renderTagChips();
+    }
+    e.target.value = '';
+  }
+}
+function renderTagChips() {
+  const wrap = document.getElementById('tagsWrap');
+  wrap.innerHTML = uploadTags.map((t,i) => `
+    <div class="tag-chip">#${t} <span class="tag-remove" onclick="removeTag(${i})">×</span></div>`
+  ).join('') + `<input id="tagInput" class="tag-type" placeholder="${uploadTags.length<5?'Add tags… press Enter':'Max 5 tags'}" maxlength="20" ${uploadTags.length>=5?'disabled':''} onkeydown="handleTagInput(event)">`;
+}
+function removeTag(i) { uploadTags.splice(i,1); renderTagChips(); }
+
+function setVisibility(v) {
+  uploadVisibility = v;
+  ['public','friends','private'].forEach(k => {
+    document.getElementById(`vis-${k}`)?.classList.toggle('active', k === v);
+  });
+}
+
+function goToStep(n, silent = false) {
+  [1,2,3].forEach(i => {
+    document.getElementById(`uploadStep${i}`).style.display = i === n ? 'block' : 'none';
+    document.getElementById(`step${i}`)?.classList.toggle('done', i < n);
+    document.getElementById(`step${i}`)?.classList.toggle('active', i === n);
+  });
+  if (n === 3 && !silent) buildReview();
+}
+function buildReview() {
+  const title = document.getElementById('clipTitle').value.trim() || 'Untitled Clip';
+  const game = document.getElementById('clipGame').value || 'Unknown Game';
+  const genre = document.getElementById('clipGenre').value || '';
+  document.getElementById('reviewTitle').textContent = title;
+  document.getElementById('reviewMeta').textContent = `🎮 ${game}${genre ? ' · ' + genre : ''} · ${uploadVisibility === 'public' ? '🌍 Public' : uploadVisibility === 'friends' ? '👥 Friends' : '🔒 Private'}`;
+  document.getElementById('reviewTags').innerHTML = uploadTags.map(t => `<span style="background:var(--accent2-glow);border:1px solid rgba(123,47,255,.4);color:var(--accent2);border-radius:12px;padding:2px 9px;font-size:11px;font-weight:600;">#${t}</span>`).join('');
+  const rv = document.getElementById('reviewVideo');
+  if (rv && localVideoUrl) rv.src = localVideoUrl;
+}
+
+function submitClip() {
+  const title = document.getElementById('clipTitle').value.trim();
+  const game = document.getElementById('clipGame').value || 'My Game';
+  const genre = document.getElementById('clipGenre').value || 'FPS';
+  const desc = document.getElementById('clipDesc').value.trim();
+  if (!title) { showToast('⚠️ Please add a title', 'error'); goToStep(2); return; }
+  if (!localVideoUrl) { showToast('⚠️ Please select a video', 'error'); goToStep(1); return; }
+
+  const newClip = {
+    id: Date.now(), title, desc, game, genre,
+    user: 'Gamer', userInitial: 'G',
+    likes: 0, views: 0,
+    videoUrl: localVideoUrl,
+    tags: [...uploadTags],
+    visibility: uploadVisibility,
+    created: Date.now()
+  };
+  state.customClips.unshift(newClip);
+  allReels = [...state.customClips, ...SEED_REELS];
+  saveState();
+  closeUpload();
+  switchTab('forYou');
+  buildRightPanel();
+  showToast('🚀 Your clip is live!', 'success');
+  setTimeout(() => scrollToReel(newClip.id), 600);
+}
+
+/* ━━━━━━━━ PROFILE DROPDOWN ━━━━━━━━ */
+function toggleProfileDropdown() {
+  const dd = document.getElementById('profileDropdown');
+  dd.classList.toggle('open');
+}
+function clearData() {
+  if (!confirm('Clear all your likes, saves, comments and clips? This cannot be undone.')) return;
+  localStorage.removeItem('gamestok_v5');
+  location.reload();
+}
+
+/* ━━━━━━━━ OUTSIDE CLICK ━━━━━━━━ */
+function handleOutsideClick(e) {
+  const dd = document.getElementById('profileDropdown');
+  const avatarBtn = document.getElementById('avatarBtn');
+  if (dd.classList.contains('open') && !dd.contains(e.target) && !avatarBtn.contains(e.target)) {
+    dd.classList.remove('open');
+  }
+  if (shareMenuOpen !== null) {
+    const menu = document.getElementById(`shareMenu-${shareMenuOpen}`);
+    const btn = document.getElementById(`icon-share-${shareMenuOpen}`);
+    if (menu && !menu.contains(e.target) && btn && !btn.contains(e.target)) {
+      closeShareMenu();
+    }
+  }
+}
+
+/* ━━━━━━━━ UTILS ━━━━━━━━ */
+function fmtNum(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+  if (n >= 1000) return (n/1000).toFixed(1).replace(/\.0$/, '') + 'K';
+  return n.toString();
+}
+function timeSince(ts) {
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s/60) + 'm ago';
+  if (s < 86400) return Math.floor(s/3600) + 'h ago';
+  return Math.floor(s/86400) + 'd ago';
+}
+function escapeHtml(text) {
+  const d = document.createElement('div'); d.appendChild(document.createTextNode(text));
+  return d.innerHTML;
+}
+function saveState() { try { localStorage.setItem('gamestok_v5', JSON.stringify(state)); } catch(e){} }
+let toastTimer;
+function showToast(msg, type = 'info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+window.addEventListener('load', init);
+</script>
+</body>
+</html>
